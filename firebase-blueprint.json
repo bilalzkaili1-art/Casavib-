@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "Store Settings",
+      "description": "Customizable branding and marketing elements of the majestic e-commerce store.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string" },
+        "storeNameAr": { "type": "string" },
+        "logoText": { "type": "string" },
+        "primaryColor": { "type": "string" },
+        "secondaryBg": { "type": "string" },
+        "mainBg": { "type": "string" },
+        "whatsappColor": { "type": "string" },
+        "textColor": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "showCountdown": { "type": "boolean" },
+        "countdownTarget": { "type": "string" },
+        "countdownTitle": { "type": "string" },
+        "announcementText": { "type": "string" },
+        "orderButtonText": { "type": "string" },
+        "footerDescription": { "type": "string" },
+        "orderSuccessMessage": { "type": "string" },
+        "contactPrompt": { "type": "string" }
+      },
+      "required": ["storeName", "storeNameAr", "whatsappNumber"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A luxury item sold on the platform.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "category": { "type": "string" },
+        "mainImage": { "type": "string" },
+        "images": { "type": "array" },
+        "features": { "type": "array" },
+        "rating": { "type": "number" },
+        "specification": { "type": "object" },
+        "descriptionAr": { "type": "string" },
+        "tag": { "type": "string" },
+        "isPopular": { "type": "boolean" },
+        "subTitle": { "type": "string" }
+      },
+      "required": ["id", "name", "price", "category", "mainImage"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product hierarchy category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "icon": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "required": ["id", "name", "slug"]
+    },
+    "Banner": {
+      "title": "Promo Banner",
+      "description": "Slick visual promotion banners at home section.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "image": { "type": "string" },
+        "title": { "type": "string" },
+        "subTitle": { "type": "string" },
+        "badge": { "type": "string" },
+        "link": { "type": "string" }
+      },
+      "required": ["id", "image"]
+    },
+    "Review": {
+      "title": "Customer Review",
+      "description": "Verified purchaser's feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "name": { "type": "string" },
+        "comment": { "type": "string" },
+        "rating": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "productId", "name", "rating"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Incoming request for order purchase.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "productPrice": { "type": "number" },
+        "fullname": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "canceled"] }
+      },
+      "required": ["id", "fullname", "phone", "city", "address", "productId"]
+    }
+  },
+  "firestore": {
+    "settings/store_settings": {
+      "schema": "StoreSettings",
+      "description": "Global store appearance and configuration."
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Luxury catalog items."
+    },
+    "categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Store departments."
+    },
+    "banners/{bannerId}": {
+      "schema": "Banner",
+      "description": "Hero section banners."
+    },
+    "reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Customer comments and feedback."
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer orders."
+    }
+  }
+}

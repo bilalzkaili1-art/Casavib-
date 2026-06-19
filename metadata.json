@@ -1,0 +1,6 @@
+{
+  "name": "Luxe d'Or",
+  "description": "متجر إلكتروني ملكي فاخر متعدد الأقسام للشراء عبر الواتساب مباشرة بنقرة واحدة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
